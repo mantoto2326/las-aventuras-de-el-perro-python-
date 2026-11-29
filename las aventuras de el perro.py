@@ -1,6 +1,32 @@
-import builtins, msvcrt, os, time; os.system(""); col = input("Color (verde/ambar/magenta): ").strip().lower(); c, pb, pt = ("\033[95m", 0, 0) if col in ["violeta", "magenta"] else (("\033[93m", 1/120, 1/40) if col in ["ambar", "ámbar"] else ("\033[92m", 1/30, 1/30))
-[msvcrt.putwch(x) for x in c]; _p = lambda t: [msvcrt.putwch(x) or (time.sleep(pb if "\u2580" <= x <= "\u259f" else pt) if pb or pt else None) for x in t]; _i = builtins.input; builtins.print = lambda *a, **k: _p(k.get("sep", " ").join(map(str, a)) + k.get("end", "\n")) and None; builtins.input = lambda s="": (_p(str(s)), _i(""))
-import random
+import builtins, msvcrt, os, sys, time, random
+os.system("")
+col = input("Color (verde/ambar/magenta): ").strip().lower()
+c, pb, pt = ("\033[95m", 0, 0) if col in ["violeta", "magenta"] else (("\033[93m", 1/120, 1/40) if col in ["ambar", "ámbar"] else ("\033[92m", 1/30, 1/30))
+[msvcrt.putwch(x) for x in c]
+
+def _p(t):
+    for x in t:
+        msvcrt.putwch(x)
+        if pb or pt:
+            time.sleep(pb if "\u2580" <= x <= "\u259f" else pt)
+
+_i = builtins.input
+builtins.print = lambda *a, **k: _p(k.get("sep", " ").join(map(str, a)) + k.get("end", "\n")) and None
+
+def _input_inteligente(s=""):
+    txt = str(s)
+    _p(txt)
+    while msvcrt.kbhit():
+        msvcrt.getwch()
+    if ":" in txt or "decicion" in txt.lower():
+        while True:
+            t = msvcrt.getwch()
+            if t in "0123456789":
+                msvcrt.putwch(t); msvcrt.putwch("\r"); msvcrt.putwch("\n")
+                return t
+    return _i("")
+
+builtins.input = _input_inteligente
 perro_mutante_foto = """
           ░░▒▒▓▓██          
         ░░▒▒▓▓████          
@@ -753,4 +779,55 @@ if eleccion == 2:
     ##############################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################mensaje secreto eres bueno por jugar y entretenerte por este juego otra vez grasias por jugar
     """)
     input("ya ganaste toca enter para salir")
-print("""""")
+if eleccion == 3:
+    print("""the
+     ███▄ ▄███▓ █    ██ ▄▄▄█████▓ ▄▄▄      ███▄    █ ▄▄▄█████▓    ▓█████▄  ▒█████   ▄████ 
+    ▓██▒▀█▀ ██▒ ██  ▓██▒▓  ██▒ ▓▒▒████▄    ██ ▀█   █ ▓  ██▒ ▓▒    ▒██▀ ██▌▒██▒  ██▒ ██▒ ▀█
+    ▓██    ▓██░▓██  ▒██░▒ ▓██░ ▒░▒██  ▀█▄ ▓██  ▀█ ██▒▒ ▓██░ ▒░    ░██   █▌▒██░  ██▒▒██░▄▄▄
+    ▒██    ▒██ ▓▓█  ░██░░ ▓██▓ ░ ░██▄▄▄▄██▓██▒  ▐▌██▒░ ▓██▓ ░     ░▓█▄   ▌▒██   ██░░▓█  ██
+    ▒██▒   ░██▒▒▒█████▓   ▒██▒ ░ ▒▓█   ▓██▒██░   ▓██░  ▒██▒ ░     ░▒████▓ ░ ████▓▒░▒▓███▀▒
+    ░ ▒░   ░  ░░▒▓▒ ▒ ▒   ▒ ░░   ░▒▒   ▓▒█░ ▒░   ▒ ▒   ▒ ░░        ▒▒▓  ▒ ░ ▒░▒░▒░ ░▒   ▒ 
+    ░  ░      ░░░▒░ ░ ░     ░    ░ ░   ▒▒ ░ ░░   ░ ▒░    ░         ░ ▒  ▒   ░ ▒ ▒░  ░   ░ 
+    ░      ░    ░░░ ░ ░   ░        ░   ▒     ░   ░ ░   ░           ░ ░  ░ ░ ░ ░ ▒   ░   ░ 
+       ░      ░                    ░           ░                 ░        ░ ░       ░ 
+    """)
+    print(perro_mutante_foto)
+    print("/perro mutante/gaull gaulll")
+    vida_jugador = 20
+    vida_enemigo = 20
+    while vida_enemigo > 0 and vida_jugador > 0:
+        print("tenes tres opciones de ataque: 0 = salir, 1 = morder,  2 = auyentar, 3 =laudrilo super sonico ")
+        eleccion = int(input("0, 1 2 o 3:"))
+        vida_jugador = vida_jugador-random.randint(0, 2)
+        if eleccion == 1:
+            vida_enemigo = vida_enemigo-random.randint(-1,2)
+        if eleccion == 2:
+            vida_enemigo = vida_enemigo-1
+        if eleccion == 3:
+            if ladrilo_super_sonico > 0:
+                vida_enemigo = vida_enemigo-random.randint(5, 20)
+                ladrilo_super_sonico = ladrilo_super_sonico - 1
+                print("te quedan ",ladrilo_super_sonico," ladrilos super sonicos")
+        if eleccion == 0:
+            print("escapaste del enemigo")
+            print("perdiste")
+            input("ya perdiste toca enter para salir")
+            exit()
+        print("vida enemigo = ", vida_enemigo)
+        print("vida jugador = ", vida_jugador)
+    if vida_enemigo <= 0:
+        print("ganaste")
+    elif vida_jugador <= 0:
+        print("perdiste")
+        input("toca enter para salir")
+        exit()
+    input("toca enter para seguir")
+    print("""has derrotado a mutant dog conpletaste el juego literalmente despues pone tu opinion te gusto o no queres una secuela
+    credits
+    graficos mantoto 2326
+    jugabilidad mantoto 2326
+    traduccion al aleman ingles y franses google ia y español mantoto 2326
+    gracias por jugar /por amor los desarolladores/
+    ##############################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################################mensaje secreto eres bueno por jugar y entretenerte por este juego otra vez grasias por jugar
+    """)
+    input("ya ganaste toca enter para salir")
